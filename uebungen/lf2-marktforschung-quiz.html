@@ -48,10 +48,6 @@ button.leise{background:var(--paper)}
 .balken{height:14px;border:1px solid var(--line);background:var(--paper)}
 .balken i{display:block;height:100%;background:var(--amber);width:0;transition:width .4s}
 .reflex textarea{width:100%;min-height:80px;font-family:var(--font);font-size:18px;border:1px solid var(--line);padding:8px;box-sizing:border-box}
-details.loes{border:1px dashed var(--line);padding:10px 14px;font-size:16px}
-details.loes summary{cursor:pointer}
-details.loes input{font-family:var(--font);font-size:16px;border:1px solid var(--line);padding:4px 8px}
-.loesliste{margin:10px 0 0;padding-left:20px}
 @media (prefers-reduced-motion:reduce){.balken i{transition:none}}
 @media (max-width:520px){body{font-size:17px}h1{font-size:26px}.frage{font-size:19px}table.kopf{font-size:12px}}
 </style>
@@ -87,15 +83,6 @@ details.loes input{font-family:var(--font);font-size:16px;border:1px solid var(-
     <textarea id="reflexion" placeholder="Hier schreiben …"></textarea>
   </section>
 
-  <details class="loes">
-    <summary>Lösungen für die Lehrkraft</summary>
-    <div class="zeile" style="margin-top:8px">
-      <label for="pw">Passwort:</label><input id="pw" type="password" autocomplete="off">
-      <button class="leise" id="pwbtn" type="button">Öffnen</button>
-      <span id="pwmsg"></span>
-    </div>
-    <ol class="loesliste" id="loesliste" hidden></ol>
-  </details>
 </div>
 
 <script>
@@ -162,13 +149,6 @@ function aktualisieren(){
   const r=richtig.size;document.getElementById("balken").style.width=(r/FRAGEN.length*100)+"%";
   document.getElementById("ergebnistext").textContent=r===FRAGEN.length?"Prima, du hast alle 4 Fragen richtig beantwortet. Jetzt kennst du die Wünsche der Zielgruppe.":`${r} von ${FRAGEN.length} Fragen sind richtig. Geprüft: ${geprueft.size}.`;
 }
-function h(s){let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x}
-document.getElementById("pwbtn").onclick=()=>{
-  const ok=h(document.getElementById("pw").value.trim())===338030761;
-  const l=document.getElementById("loesliste"),m=document.getElementById("pwmsg");
-  if(!ok){m.textContent="Das Passwort stimmt nicht.";return}
-  m.textContent="";l.innerHTML=FRAGEN.map(q=>`<li>${q.o[q.c^K]}</li>`).join("");l.hidden=false;
-};
 laden();
 
 </script>
