@@ -804,6 +804,7 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 }
 </style>
+<link rel="stylesheet" href="/assets/rechtsleiste.css">
 </head>
 <body>
 
@@ -1356,7 +1357,7 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
 
 <!-- IMPRESSUM -->
 <section class="view fpage" id="v-impressum" hidden>
-  <div class="viewhead"><div><span class="eyebrow">Rechtliches</span><h1>Impressum</h1></div></div>
+  <div class="viewhead"><div><span class="eyebrow">Rechtliches</span><h1>Impressum der Modellfirma</h1></div></div>
   <div class="fgrid">
     <div class="kbox"><h3>Angaben zum Unternehmen</h3><p>Kickloop – Sneaker &amp; Second Hand<br>Geschäftsführerin: Lena Yılmaz<br>Weserstraße 58<br>12045 Berlin</p></div>
     <div class="kbox"><h3>Kontakt</h3><p>Telefon: <span class="mono">030 555 018 20</span><br>E-Mail: <span class="mono">service@kickloop-berlin.de</span><br>Internet: <span class="mono">www.kickloop-berlin.de</span></p></div>
@@ -1365,9 +1366,8 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
   <h2>Hinweis zu dieser Lernseite</h2>
   <p>Kickloop ist ein erfundenes Modellunternehmen für den Unterricht an der Hermann-Scheer-Schule. Firma, Personen, Adresse, Telefonnummer und E-Mail-Adresse sind erfunden. Bitte schreibt nicht an diese Adressen und ruft die Nummer nicht an. Die Marken der Artikel sind echt. Die Preise sind Modellpreise.</p>
   <p>Konzept und Inhalte der Lernseite: © Dnk, Mrg · Hermann-Scheer-Schule</p>
-  <h2>Deine Daten auf dieser Lernseite</h2>
-  <p>Die Lernseite braucht kein Konto und keine Anmeldung. Alles, was du hier eintippst, wird nicht verschickt: dein Name und deine Antworten. Es bleibt nur im Browser auf deinem Gerät gespeichert. Ganz unten auf der Seite löschst du es mit „Alles auf diesem Computer löschen“.</p>
-  <p>Die Seite lädt keine Schriften, Bilder oder Programme von anderen Anbietern. Es gibt keine Werbung und keine Auswertung der Besuche. Die Seite liegt bei dem Hosting-Anbieter Vercel. Wie bei jeder Webseite verarbeitet der Anbieter beim Aufruf technische Daten, zum Beispiel die IP-Adresse.</p>
+  <h2>Wer betreibt diese Lernseite?</h2>
+  <p>Das steht im <a href="/impressum/">Impressum der Lernseite</a>. Was mit deinen Daten passiert, steht unter <a href="/datenschutz/">Datenschutz</a>.</p>
 </section>
 
 <!-- KONTAKT -->
@@ -1429,8 +1429,10 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
 <!-- ARBEITSBEREICH -->
 <!-- Der Arbeitsbereich ist seit 20.11.2026 eine eigene Seite: arbeitsbereich/index.html. Alte Links (/#arbeitsbereich, /#uebungsraum) leiten dorthin weiter. -->
 
-<footer class="sitefoot"><nav class="footnav" aria-label="Fußleiste"><button data-fview="impressum">Impressum</button><button data-fview="kontakt">Kontakt</button><button data-fview="faq">FAQ</button><a class="abfoot" href="/arbeitsbereich/" target="kickloop-arbeitsbereich" title="Öffnet den Arbeitsbereich in einem zweiten Tab">Arbeitsbereich ↗</a></nav><div class="toolbar" style="margin-bottom:10px"><button class="btn ghost" id="resetAll">Alles auf diesem Computer löschen</button><span class="hint-s">Nur am Ende der Einheit oder für eine neue Person.</span></div>Kickloop ist ein erfundenes Modellunternehmen für den Unterricht. Die Marken sind echt. Die Preise sind Modellpreise von Kickloop und keine Angaben der Hersteller. Verkaufszahlen und Lagerbestand sind erfunden.</footer>
+<footer class="sitefoot"><nav class="footnav" aria-label="Fußleiste"><button data-fview="impressum">Impressum der Modellfirma</button><button data-fview="kontakt">Kontakt</button><button data-fview="faq">FAQ</button><a class="abfoot" href="/arbeitsbereich/" target="kickloop-arbeitsbereich" title="Öffnet den Arbeitsbereich in einem zweiten Tab">Arbeitsbereich ↗</a></nav><div class="toolbar" style="margin-bottom:10px"><button class="btn ghost" id="resetAll">Alles auf diesem Computer löschen</button><span class="hint-s">Nur am Ende der Einheit oder für eine neue Person.</span></div>Kickloop ist ein erfundenes Modellunternehmen für den Unterricht. Die Marken sind echt. Die Preise sind Modellpreise von Kickloop und keine Angaben der Hersteller. Verkaufszahlen und Lagerbestand sind erfunden.</footer>
 </div>
+<nav class="rechtsleiste" aria-label="Rechtliches"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></nav>
+
 
 <dialog id="dlg"></dialog>
 
@@ -2417,7 +2419,7 @@ function renderStart() {
 let resetArmedAll = false;
 $("#resetAll").addEventListener("click", e => {
   if (!resetArmedAll) { resetArmedAll = true; e.target.textContent = "Wirklich alles löschen? Nochmal klicken."; setTimeout(() => { resetArmedAll = false; e.target.textContent = "Alles auf diesem Computer löschen"; }, 4000); return; }
-  try { Object.keys(localStorage).filter(k => k.startsWith("kickloop:")).forEach(k => localStorage.removeItem(k)); } catch (_) {}
+  try { [localStorage, sessionStorage].forEach(sp => Object.keys(sp).filter(k => /^(kickloop|marketing-training|kl:)/i.test(k)).forEach(k => sp.removeItem(k))); } catch (_) {}
   location.hash = "start"; location.reload();
 });
 

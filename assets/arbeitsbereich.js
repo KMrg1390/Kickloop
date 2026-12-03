@@ -102,7 +102,7 @@
       if (!scharf) { scharf = true; loesch.textContent = "Wirklich alles löschen? Noch einmal klicken."; loesch.classList.add("scharf"); return; }
       try {
         Object.keys(localStorage).filter(function (k) { return /^(kickloop|marketing-training)/i.test(k); }).forEach(function (k) { localStorage.removeItem(k); });
-        Object.keys(sessionStorage).filter(function (k) { return /^kl:/.test(k); }).forEach(function (k) { sessionStorage.removeItem(k); });
+        Object.keys(sessionStorage).filter(function (k) { return /^(kl:|kickloop)/i.test(k); }).forEach(function (k) { sessionStorage.removeItem(k); });
       } catch (e) {}
       location.reload();
     });
