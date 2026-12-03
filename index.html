@@ -1539,7 +1539,7 @@ function show(v){
   if (ALIAS[v]) { sub = ALIAS[v][1] || null; v = ALIAS[v][0]; }
   if (v === "arbeitsbereich" && ["arbeitsbereich","uebungsraum"].includes(location.hash.slice(1))) { location.replace("/arbeitsbereich/"); return; }
   if(!views.includes(v)) { v="start"; sub=null; }
-  if(v==="start") renderStart(); if(v==="ueber"&&window.renderUeber) renderUeber(sub); if(v==="rechnung"&&window.renderRech) renderRech(); if(v==="post"){ if(sub) setFolder(sub); renderPost(); } if(v==="warenkorb"&&window.renderKorb) renderKorb();
+  if(v==="start") renderStart(); if(v==="ueber"){ if(window.renderUeber) renderUeber(sub); else if(sub) store.set("ueberSub", sub); /* Direktlink #karriere oder #team: Beim ersten Aufruf ist der zweite Skriptteil noch nicht geladen. Der Unterreiter wird gemerkt, damit er nicht verloren geht. */ } if(v==="rechnung"&&window.renderRech) renderRech(); if(v==="post"){ if(sub) setFolder(sub); renderPost(); } if(v==="warenkorb"&&window.renderKorb) renderKorb();
   document.querySelectorAll("section.view").forEach(sec=>{ sec.hidden = sec.id !== "v-"+v; });
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected", t.dataset.view===v));
   { const nav = document.querySelector("nav.tabs"), at = document.querySelector('.tab[aria-selected="true"]'); if (nav && at && nav.scrollWidth > nav.clientWidth) { const nr = nav.getBoundingClientRect(), ar = at.getBoundingClientRect(); nav.scrollLeft += (ar.left - nr.left) - (nav.clientWidth - ar.width) / 2; } }
