@@ -512,22 +512,16 @@ body.lernwelt header.top{border-bottom:4px solid #C7F105}
 .ad h2{font-size:1.5rem}
 .ad h3{font-size:1rem;margin-top:4px}
 .ad ul{margin:.2rem 0;padding-left:1.2em}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px}
-.formgrid .field input,.formgrid .field select,.cvrow input,.cvrow select,.bigtext{padding:8px 12px;border:1px solid var(--sand);border-radius:9px;background:var(--surface);width:100%}
+.profil{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.profil section{background:var(--paper);border:1px solid var(--sand);border-radius:12px;padding:12px 14px;display:grid;gap:2px;align-content:start}
+.profil h4{font-family:var(--display);font-stretch:105%;font-weight:800;font-size:1rem;margin:0}
+.profil .hint-s{margin:0}
+.profil ul{margin:.35rem 0 0}
+@media (max-width:620px){ .profil{grid-template-columns:minmax(0,1fr)} }
+.bigtext{padding:8px 12px;border:1px solid var(--sand);border-radius:9px;background:var(--surface);width:100%}
 .field .err,.err{color:var(--bad);font-size:.88rem}
-.cvrow{display:grid;grid-template-columns:110px 110px minmax(0,1.3fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:6px}
-.cvrow.two{grid-template-columns:minmax(0,1fr) 200px auto}
-.cvrow .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:1.2rem}
 .bigtext{min-height:320px;resize:vertical;line-height:1.5;font:inherit}
 .panel{background:var(--surface);border:1px solid var(--sand);border-radius:14px;padding:16px 18px;display:grid;gap:10px}
-.mailview{background:var(--surface);border:1px solid var(--sand);border-radius:14px;overflow:hidden}
-.mailview .mh{background:var(--sand-2);padding:10px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.92rem}
-.mailview .mb{padding:14px 18px}
-.mailview .mb p{margin:0 0 .6em;max-width:68ch}
-.waiting{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--amber-soft);border-radius:12px;padding:12px 16px}
-.crit{display:grid;gap:4px}
-.crit div{display:grid;grid-template-columns:22px 1fr;gap:6px;font-size:.95rem}
-.crit .y{color:var(--ok);font-weight:800}.crit .n{color:var(--bad);font-weight:800}
 .lock{background:var(--surface);border:1px solid var(--sand);border-radius:14px;padding:18px;display:grid;gap:10px;max-width:640px}
 .kauszug{width:100%;border-collapse:collapse;font-size:.94rem;min-width:720px}
 .kauszug th,.kauszug td{padding:7px 9px;border-bottom:1px solid var(--sand);text-align:left;vertical-align:top}
@@ -541,7 +535,6 @@ body.lernwelt header.top{border-bottom:4px solid #C7F105}
 .rtab th{background:#F3D9A4;text-align:left;padding:6px;font-family:var(--display);font-size:.75rem}
 .rtab td{border-bottom:1px solid #E7E3DC;padding:4px;vertical-align:top}
 .rtab td input{padding:3px 5px}
-@media (max-width:700px){ .cvrow{grid-template-columns:1fr 1fr} .cvrow.two{grid-template-columns:1fr 1fr} }
 /* Gestufte Hilfe (statt Satzbausteinen) */
 details.hilfe{margin-top:8px;border:1px dashed var(--sand);border-radius:10px;padding:6px 12px;background:var(--surface)}
 details.hilfe summary{cursor:pointer;font-family:var(--display);font-weight:800;font-size:.9rem;color:var(--ink-2)}
@@ -1030,7 +1023,7 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
 <section class="view" id="v-ueber" hidden>
   <div class="viewhead">
     <div><span class="eyebrow">Kickloop von innen</span><h1>Über uns</h1>
-    <p class="lead">Hier lernst du die Menschen bei Kickloop kennen. Unter „Karriere“ findest du unsere Praktikumsstellen.</p></div>
+    <p class="lead">Hier lernst du die Menschen bei Kickloop kennen. Unter „Karriere“ findest du unsere Praktikumsstellen mit Anforderungsprofil.</p></div>
   </div>
   <nav class="subnav" id="ueberNav" aria-label="Über uns"><button data-sub="team" aria-pressed="true">Unser Team</button><button data-sub="karriere" aria-pressed="false">Karriere</button></nav>
   <div id="sub-team">
@@ -1040,7 +1033,7 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
   </div>
   <div id="sub-karriere" hidden>
     <h2 class="sec" style="margin-top:0">Praktikum bei Kickloop</h2>
-    <p class="lead">Wir suchen Praktikantinnen und Praktikanten. Lies die Stellenanzeigen, wähle eine Stelle und bewirb dich über unser Online-Formular. Dein Anschreiben und deinen Lebenslauf kannst du aus dem Unterricht übernehmen.</p>
+    <p class="lead">Wir suchen Praktikantinnen und Praktikanten für vier Bereiche. Wähle eine Stelle aus. Dann siehst du deine Aufgaben und das Anforderungsprofil: Das solltest du für die Stelle mitbringen.</p>
     <div id="karriere" style="margin-top:14px"></div>
   </div>
 </section>
@@ -1373,7 +1366,7 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
   <p>Kickloop ist ein erfundenes Modellunternehmen für den Unterricht an der Hermann-Scheer-Schule. Firma, Personen, Adresse, Telefonnummer und E-Mail-Adresse sind erfunden. Bitte schreibt nicht an diese Adressen und ruft die Nummer nicht an. Die Marken der Artikel sind echt. Die Preise sind Modellpreise.</p>
   <p>Konzept und Inhalte der Lernseite: © Dnk, Mrg · Hermann-Scheer-Schule</p>
   <h2>Deine Daten auf dieser Lernseite</h2>
-  <p>Die Lernseite braucht kein Konto und keine Anmeldung. Alles, was du hier eintippst, wird nicht verschickt: dein Name, deine Antworten und auch eine Übungs-Bewerbung. Es bleibt nur im Browser auf deinem Gerät gespeichert. Ganz unten auf der Seite löschst du es mit „Alles auf diesem Computer löschen“.</p>
+  <p>Die Lernseite braucht kein Konto und keine Anmeldung. Alles, was du hier eintippst, wird nicht verschickt: dein Name und deine Antworten. Es bleibt nur im Browser auf deinem Gerät gespeichert. Ganz unten auf der Seite löschst du es mit „Alles auf diesem Computer löschen“.</p>
   <p>Die Seite lädt keine Schriften, Bilder oder Programme von anderen Anbietern. Es gibt keine Werbung und keine Auswertung der Besuche. Die Seite liegt bei dem Hosting-Anbieter Vercel. Wie bei jeder Webseite verarbeitet der Anbieter beim Aufruf technische Daten, zum Beispiel die IP-Adresse.</p>
 </section>
 
@@ -2405,7 +2398,7 @@ function renderStart() {
     </button>`).join("");
   $("#homeDl").innerHTML = dienstleistungen.map(d => `<li><b>${esc(d.name)}</b><span class="p">${d.ab ? "ab " : ""}${eur(d.preis)}</span><span class="d">${esc(d.info.replace(/\s*Preis ab [\d,]+ Euro\.?/, ""))} · ${esc(d.dauer)}</span></li>`).join("");
   const NEWS = [
-    { d: "12.11.2026", t: "Praktikum 2027: Bewirb dich!", x: "Wir suchen Praktikantinnen und Praktikanten für Verkauf, Werkstatt, Lager und Versand sowie Online-Shop und Social Media.", b: ["Zu den Stellen", "karriere"] },
+    { d: "12.11.2026", t: "Praktikum 2027: Vier Stellen frei", x: "Wir suchen Praktikantinnen und Praktikanten für Verkauf, Werkstatt, Lager und Versand sowie Online-Shop und Social Media. Bei jeder Stelle steht, was du mitbringen solltest.", b: ["Zu den Stellen", "karriere"] },
     { d: "03.11.2026", t: "Wir planen einen Pop-up-Store", x: "Bald gibt es Kickloop für ein paar Wochen an einem zweiten Ort in Berlin. Unser Team sucht gerade den Standort und die passenden Artikel." },
     { d: "20.10.2026", t: "Ankauf: Wir kaufen deine Sneaker", x: "Du hast Sneaker, die du nicht mehr trägst? Bring sie in den Laden. Wir prüfen den Zustand und machen dir ein Angebot." },
     { d: "01.10.2026", t: "Für Vereine, Schulen und Firmen", x: "Ihr braucht Schuhe oder Shirts für euer Team? Schickt uns eine Anfrage. Wir schreiben euch ein Angebot mit Mengenrabatt.", b: ["Konditionen ansehen", "konditionen"] },
@@ -2697,276 +2690,72 @@ $("#orgDocx").addEventListener("click", () => {
 });
 
 /* =====================================================================
-   KARRIERE: Stellenanzeigen, Online-Bewerbung, automatische Antwort
+   KARRIERE: Praktikumsstellen mit Anforderungsprofil
+   Seit 03.12.2026 ohne Bewerbungsformular und ohne Bewerbungs-Postfach:
+   Der Reiter fragt keine Angaben zur Person ab und speichert nichts.
    ===================================================================== */
-const HR = { name: "Robert Lang", rolle: "Personal & Büro", mail: "bewerbung@kickloop-berlin.de", tel: "030 555 018 26" };
+/* Früher gespeicherte Übungs-Bewerbungen (Name, Adresse, Lebenslauf, Anschreiben) vom Gerät entfernen */
+try { localStorage.removeItem("kickloop:bewerbung"); } catch (e) {}
+const words = t => (String(t || "").trim().match(/\S+/g) || []).length;   /* zählt Wörter: Service-Postfach und Zahlungserinnerung */
+const PROFIL = [
+  ["fach", "Fachkompetenz", "Was du weißt und kannst"],
+  ["sozial", "Sozialkompetenz", "Wie du mit anderen umgehst"],
+  ["methode", "Methodenkompetenz", "Wie du arbeitest und lernst"],
+  ["abschluss", "Schule und Abschluss", "Was du aus der Schule mitbringst"],
+];
+const SCHULE = "Du gehst noch zur Schule oder besuchst eine Berufsfachschule.";
 const STELLEN = [
-  { k: "vk", kz: "PR-VK-27", t: "Praktikum im Verkauf", kurz: "Kundinnen und Kunden beraten, Ware einräumen, Kasse kennenlernen", ap: "sh",
+  { k: "vk", kz: "PR-VK-27", t: "Praktikum im Verkauf", kurz: "Kundinnen und Kunden beraten, Ware einräumen, Kasse kennenlernen",
     zeit: "Montag bis Freitag, 10 bis 17 Uhr. Samstags nach Absprache.",
     auf: ["Du begrüßt Kundinnen und Kunden und berätst sie – am Anfang zusammen mit unserem Team.", "Du räumst neue Ware ein und zeichnest Preise aus.", "Du lernst die Kasse und den Umtausch kennen.", "Du hilfst beim Dekorieren des Schaufensters."],
-    pro: ["Du bist freundlich und gehst gern auf Menschen zu.", "Du interessierst dich für Sneaker und Mode.", "Du bist pünktlich und zuverlässig.", "Du sprichst Deutsch gut genug für Kundengespräche. Weitere Sprachen sind ein Plus."],
-    kw: /(verkauf|kund|berat|kasse|laden|mode|sneaker)/i },
-  { k: "ws", kz: "PR-WS-27", t: "Praktikum in der Werkstatt", kurz: "Sneaker reinigen, pflegen und reparieren", ap: "mr",
+    profil: {
+      fach: ["Du interessierst dich für Sneaker und Mode und kennst einige Marken.", "Du rechnest sicher mit Preisen, zum Beispiel beim Wechselgeld oder bei einem Rabatt.", "Du sprichst Deutsch gut genug für Kundengespräche. Weitere Sprachen sind ein Plus."],
+      sozial: ["Du bist freundlich und gehst gern auf Menschen zu.", "Du bleibst höflich, auch wenn eine Kundin oder ein Kunde unzufrieden ist.", "Du arbeitest gern im Team. Du bist pünktlich und zuverlässig."],
+      methode: ["Du hörst genau zu und fragst nach, was jemand braucht.", "Du arbeitest sorgfältig und hältst Ordnung im Regal.", "Du lernst schnell Neues, zum Beispiel die Arbeit an der Kasse."],
+      abschluss: [SCHULE, "Du strebst mindestens den Hauptschulabschluss an.", "Gute Noten in Deutsch und Mathematik helfen dir."] } },
+  { k: "ws", kz: "PR-WS-27", t: "Praktikum in der Werkstatt", kurz: "Sneaker reinigen, pflegen und reparieren",
     zeit: "Montag bis Freitag, 8 bis 16 Uhr.",
     auf: ["Du reinigst und imprägnierst Sneaker.", "Du hilfst bei einfachen Reparaturen, z. B. an Sohlen und Nähten.", "Du prüfst gebrauchte Schuhe für unseren Second-Hand-Bereich.", "Du hältst die Werkstatt sauber und ordentlich."],
-    pro: ["Du arbeitest gern mit den Händen.", "Du bist sorgfältig und geduldig.", "Schmutzige Hände stören dich nicht.", "Du arbeitest gern im Team."],
-    kw: /(werkstatt|reparier|reinig|handwerk|hände|schuhe|pflege|sorgfält)/i },
-  { k: "lv", kz: "PR-LV-27", t: "Praktikum in Lager und Versand", kurz: "Lieferungen prüfen, Pakete packen, Online-Bestellungen verschicken", ap: "kn",
+    profil: {
+      fach: ["Du bist handwerklich geschickt und arbeitest gern mit den Händen. Schmutzige Hände stören dich nicht.", "Du gehst vorsichtig mit Werkzeug und Reinigungsmitteln um.", "Du interessierst dich für Schuhe und für Materialien wie Leder, Stoff und Gummi."],
+      sozial: ["Du arbeitest gern im Team.", "Du nimmst Tipps an und fragst nach, wenn du etwas nicht weißt.", "Du bist pünktlich und zuverlässig."],
+      methode: ["Du arbeitest sorgfältig und Schritt für Schritt.", "Du bist geduldig, auch wenn eine Arbeit länger dauert.", "Du hältst deinen Arbeitsplatz sauber und ordentlich."],
+      abschluss: [SCHULE, "Du strebst mindestens den Hauptschulabschluss an.", "Gute Noten in Werken, Technik oder Kunst helfen dir."] } },
+  { k: "lv", kz: "PR-LV-27", t: "Praktikum in Lager und Versand", kurz: "Lieferungen prüfen, Pakete packen, Online-Bestellungen verschicken",
     zeit: "Montag bis Freitag, 8 bis 15 Uhr.",
     auf: ["Du prüfst neue Lieferungen: Stimmen Artikel und Menge?", "Du räumst die Ware ins Lager ein.", "Du packst Online-Bestellungen und bereitest den Versand vor.", "Du hilfst bei der Inventur."],
-    pro: ["Du arbeitest ordentlich und genau.", "Du bist zuverlässig und belastbar.", "Du kannst gut mit Zahlen umgehen.", "Du packst gern mit an."],
-    kw: /(lager|versand|paket|ware|liefer|ordnung|ordentlich|zahlen)/i },
-  { k: "om", kz: "PR-OM-27", t: "Praktikum Online-Shop und Social Media", kurz: "Produktfotos, Texte und Posts für Instagram", ap: "pf",
+    profil: {
+      fach: ["Du kannst gut mit Zahlen umgehen: zählen, vergleichen und rechnen.", "Du liest Listen und Lieferscheine genau.", "Du kannst Kartons heben und längere Zeit stehen."],
+      sozial: ["Du packst gern mit an und hilfst anderen.", "Du sprichst dich mit dem Team ab.", "Du bist pünktlich und zuverlässig."],
+      methode: ["Du arbeitest ordentlich und genau.", "Du behältst den Überblick, auch wenn viel zu tun ist.", "Du prüfst deine Arbeit selbst, bevor ein Paket das Lager verlässt."],
+      abschluss: [SCHULE, "Du strebst mindestens den Hauptschulabschluss an.", "Gute Noten in Mathematik helfen dir."] } },
+  { k: "om", kz: "PR-OM-27", t: "Praktikum Online-Shop und Social Media", kurz: "Produktfotos, Texte und Posts für Instagram",
     zeit: "Montag bis Freitag, 9 bis 16 Uhr.",
     auf: ["Du machst Produktfotos für den Online-Shop.", "Du schreibst kurze Texte zu neuen Artikeln.", "Du planst Posts und Storys für Instagram mit.", "Du beantwortest einfache Kundenfragen per E-Mail."],
-    pro: ["Du hast Ideen und bist kreativ.", "Du schreibst gern und achtest auf Rechtschreibung.", "Du kennst dich mit Handy und Computer aus.", "Du interessierst dich für Social Media und Sneaker."],
-    kw: /(social|instagram|tiktok|foto|online|kreativ|texte|computer|handy)/i },
+    profil: {
+      fach: ["Du kennst dich mit Handy und Computer aus.", "Du schreibst gern und achtest auf die Rechtschreibung.", "Du kennst Instagram und TikTok und machst gute Fotos mit dem Handy."],
+      sozial: ["Du schreibst freundlich und höflich mit Kundinnen und Kunden.", "Du stellst deine Ideen im Team vor und nimmst Rückmeldungen an.", "Du bist pünktlich und zuverlässig."],
+      methode: ["Du hast eigene Ideen und bist kreativ.", "Du planst deine Arbeit und hältst Termine ein.", "Du suchst selbst nach Informationen und arbeitest selbstständig."],
+      abschluss: [SCHULE, "Du strebst den Hauptschulabschluss oder den Realschulabschluss an.", "Gute Noten in Deutsch helfen dir."] } },
 ];
 const SBY = Object.fromEntries(STELLEN.map(s => [s.k, s]));
-const STAERKEN = ["zuverlässig", "pünktlich", "freundlich", "teamfähig", "hilfsbereit", "kommunikativ", "sorgfältig", "ordentlich", "kreativ", "geduldig", "motiviert", "offen", "belastbar", "höflich", "fleißig", "selbstständig", "selbständig", "flexibel", "lernbereit", "engagiert", "genau", "ehrlich", "geschickt", "kontaktfreudig", "aufmerksam", "ruhig", "verantwortungsbewusst", "neugierig"];
-const blankApp = () => ({ stelle: "", step: 1, p: { anrede: "", vorname: "", nachname: "", str: "", plz: "", ort: "", mail: "", tel: "", geb: "" },
-  schule: [{ von: "", bis: "", schule: "", abschluss: "" }], erf: [{ von: "", bis: "", betrieb: "", taet: "" }], spr: [{ sp: "Deutsch", niv: "" }],
-  edv: "", hobby: "", anschreiben: "", files: { cv: "", as: "" }, ds: false, sent: 0, replyAt: 0, ev: null, decision: "", round: 1, conf: "", confOk: false, revised: "" });
-let APP = store.get("bewerbung", blankApp());
-const saveApp = () => store.set("bewerbung", APP);
-let viewJob = APP.stelle || "";
-const WAIT_MS = 45000;
+let viewJob = "";
 
-function fmtDate(d) { return String(d.getDate()).padStart(2, "0") + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + d.getFullYear(); }
-const WD = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-function interviewDate() { const d = new Date(APP.sent || Date.now()); d.setDate(d.getDate() + 9); while (d.getDay() === 0 || d.getDay() === 6) d.setDate(d.getDate() + 1); return d; }
-
-function renderKarriere() {
-  const box = $("#karriere");
-  if (APP.sent) { renderBewerberPost(box); return; }
-  if (APP.stelle && APP.step > 1) { renderForm(box); return; }
-  const s = viewJob && SBY[viewJob];
+function renderKarriere(fokus) {
+  const box = $("#karriere"), s = viewJob && SBY[viewJob];
   box.innerHTML = `<div class="jobs">${STELLEN.map(j => `<button class="job" data-job="${j.k}" aria-pressed="${viewJob === j.k}"><span class="eyebrow">Kennziffer ${j.kz}</span><b>${esc(j.t)}</b><span class="hint-s">${esc(j.kurz)}</span></button>`).join("")}</div>
-    ${s ? adHTML(s) : `<p class="hint-s" style="margin-top:14px">Wähle eine Stellenanzeige aus.</p>`}`;
-  box.querySelectorAll("[data-job]").forEach(b => b.addEventListener("click", () => { viewJob = b.dataset.job; renderKarriere(); }));
-  const go = box.querySelector("#applyBtn"); if (go) go.addEventListener("click", () => { APP.stelle = viewJob; APP.step = 2; saveApp(); renderKarriere(); window.scrollTo({ top: 0 }); });
+    ${s ? adHTML(s) : `<p class="hint-s" style="margin-top:14px">Wähle eine Stelle aus.</p>`}`;
+  box.querySelectorAll("[data-job]").forEach(b => b.addEventListener("click", () => { viewJob = b.dataset.job; renderKarriere(true); }));
+  if (fokus) { const b = box.querySelector('[data-job][aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }
 }
 function adHTML(s) {
-  const ap = TBY[s.ap];
   return `<article class="ad" style="margin-top:16px"><span class="eyebrow">Kickloop – Sneaker &amp; Second Hand · Weserstraße 58, 12045 Berlin-Neukölln</span>
     <h2>${esc(s.t)} (m/w/d)</h2>
     <p style="margin:0">Kickloop verkauft neue und gebrauchte Sneaker. In unserer Werkstatt reinigen und reparieren wir Schuhe. 16 Menschen arbeiten bei uns. Für dein Schulpraktikum (2 bis 6 Wochen, Zeitraum nach Absprache) suchen wir Verstärkung.</p>
     <h3>Deine Aufgaben</h3><ul>${s.auf.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    <h3>Das bringst du mit</h3><ul>${s.pro.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-    <h3>Das bieten wir</h3><ul><li>feste Ansprechperson: ${esc(ap.n)}, ${esc(ap.r)}</li><li>Einblick in die Ausbildung bei Kickloop</li><li>20 % Rabatt für Mitarbeitende</li><li>Arbeitszeit: ${esc(s.zeit)}</li></ul>
-    <h3>So bewirbst du dich</h3><p style="margin:0">Bitte bewirb dich nur über unser Online-Formular mit Anschreiben und Lebenslauf. Gib die Kennziffer <b>${s.kz}</b> an.<br>Deine Ansprechperson für die Bewerbung: <b>${HR.name}</b>, ${HR.rolle} · <span class="mono">${HR.mail}</span> · Telefon <span class="mono">${HR.tel}</span></p>
-    <div><button class="btn" id="applyBtn">Jetzt bewerben →</button></div></article>`;
-}
-
-/* ---------- Formular ---------- */
-const STEPS = ["Stelle", "Persönliche Daten", "Lebenslauf", "Anschreiben", "Prüfen und absenden"];
-function renderForm(box) {
-  const s = SBY[APP.stelle], st = APP.step;
-  let h = `<div class="panel"><div class="bar2" style="justify-content:space-between"><div><span class="eyebrow">Online-Bewerbung · Kennziffer ${s.kz}</span><h2 style="font-size:1.35rem">${esc(s.t)}</h2></div><button class="btn ghost" id="backJobs">Andere Stelle wählen</button></div>
-    <nav class="step-tabs" aria-label="Schritte">${STEPS.map((n, i) => i === 0 ? "" : `<button data-step="${i + 1}" ${st === i + 1 ? 'aria-current="step"' : ""} class="${st > i + 1 ? "done" : ""}">${i}. ${n}</button>`).join("")}</nav><div id="stepBody"></div>
-    <div class="bar2"><button class="btn ghost" id="prevStep" ${st <= 2 ? "hidden" : ""}>← Zurück</button><button class="btn" id="nextStep">${st === 5 ? "Bewerbung absenden" : "Weiter →"}</button><span class="err" id="stepErr" role="alert"></span></div></div>`;
-  box.innerHTML = h;
-  const B = $("#stepBody");
-  if (st === 2) B.innerHTML = stepPersonal(); else if (st === 3) B.innerHTML = stepCV(); else if (st === 4) B.innerHTML = stepLetter(); else B.innerHTML = stepReview();
-  wireStep(st);
-  box.querySelector("#backJobs").addEventListener("click", () => { APP.step = 1; viewJob = APP.stelle; APP.stelle = ""; saveApp(); renderKarriere(); });
-  box.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { const t = +b.dataset.step; if (t < st || validStep(st, true)) { APP.step = t; saveApp(); renderKarriere(); } }));
-  box.querySelector("#prevStep").addEventListener("click", () => { APP.step--; saveApp(); renderKarriere(); });
-  box.querySelector("#nextStep").addEventListener("click", () => { if (!validStep(st)) return; if (st === 5) { submitApp(); return; } APP.step++; saveApp(); renderKarriere(); window.scrollTo({ top: 0 }); });
-}
-const fld = (k, label, o = {}) => `<div class="field"><label class="eyebrow" for="ap-${k}">${label}${o.opt ? " (freiwillig)" : ""}</label>${o.sel ? `<select id="ap-${k}" data-p="${k}">${o.sel.map(v => `<option ${APP.p[k] === v ? "selected" : ""} value="${v}">${v || "bitte wählen"}</option>`).join("")}</select>` : `<input id="ap-${k}" data-p="${k}" value="${esc(APP.p[k])}" ${o.type ? `type="${o.type}"` : ""} ${o.ph ? `placeholder="${o.ph}"` : ""} autocomplete="off">`}<span class="err" id="e-${k}"></span></div>`;
-function stepPersonal() {
-  return `<div class="note" style="margin-bottom:10px"><b>Das ist eine Übung.</b> Nichts wird verschickt. Du kannst eine erfundene Adresse und eine erfundene Telefonnummer eintragen. Deine Angaben bleiben nur auf diesem Gerät gespeichert.</div><p class="hint-s">Felder ohne „freiwillig“ musst du ausfüllen.</p><div class="formgrid">
-    ${fld("anrede", "Anrede", { sel: ["", "Frau", "Herr", "keine Anrede"] })}${fld("vorname", "Vorname")}${fld("nachname", "Nachname")}
-    ${fld("str", "Straße und Hausnummer")}${fld("plz", "PLZ", { ph: "12045" })}${fld("ort", "Ort", { ph: "Berlin" })}
-    ${fld("mail", "E-Mail-Adresse", { type: "email", ph: "vorname.nachname@…" })}${fld("tel", "Telefon oder Handy")}${fld("geb", "Geburtsdatum", { opt: true, ph: "TT.MM.JJJJ" })}</div>`;
-}
-const NIV = ["", "Muttersprache", "sehr gut", "gut", "Grundkenntnisse"];
-function stepCV() {
-  const row = (arr, k, i, f) => `<div class="cvrow">${f.map(([fk, ph, w]) => `<input data-arr="${k}" data-i="${i}" data-k="${fk}" value="${esc(arr[i][fk])}" placeholder="${ph}" aria-label="${ph}">`).join("")}<button class="del" data-del="${k}" data-i="${i}" aria-label="Zeile löschen">×</button></div>`;
-  const F1 = [["von", "von (MM/JJJJ)"], ["bis", "bis (MM/JJJJ)"], ["schule", "Schule"], ["abschluss", "Abschluss (angestrebt)"]];
-  const F2 = [["von", "von (MM/JJJJ)"], ["bis", "bis (MM/JJJJ)"], ["betrieb", "Betrieb, Ort"], ["taet", "Was hast du gemacht?"]];
-  return `<div class="panel" style="padding:12px 14px"><h3>Schulbildung</h3>${APP.schule.map((_, i) => row(APP.schule, "schule", i, F1)).join("")}<button class="chip s" data-add="schule">+ Zeile</button><span class="err" id="e-schule"></span></div>
-    <div class="panel" style="padding:12px 14px;margin-top:10px"><h3>Praktische Erfahrungen</h3><p class="hint-s" style="margin:0">Praktika, Nebenjobs, Ehrenamt, Mithilfe in der Familie oder im Verein zählen auch.</p>${APP.erf.map((_, i) => row(APP.erf, "erf", i, F2)).join("")}<button class="chip s" data-add="erf">+ Zeile</button></div>
-    <div class="panel" style="padding:12px 14px;margin-top:10px"><h3>Kenntnisse</h3>
-      ${APP.spr.map((x, i) => `<div class="cvrow two"><input data-arr="spr" data-i="${i}" data-k="sp" value="${esc(x.sp)}" placeholder="Sprache" aria-label="Sprache"><select data-arr="spr" data-i="${i}" data-k="niv" aria-label="Niveau">${NIV.map(n => `<option ${x.niv === n ? "selected" : ""} value="${n}">${n || "Niveau wählen"}</option>`).join("")}</select><button class="del" data-del="spr" data-i="${i}" aria-label="Zeile löschen">×</button></div>`).join("")}
-      <button class="chip s" data-add="spr">+ Sprache</button><span class="err" id="e-spr"></span>
-      <div class="formgrid" style="margin-top:8px"><div class="field"><label class="eyebrow" for="ap-edv">Computer und Programme</label><input id="ap-edv" data-top="edv" value="${esc(APP.edv)}" placeholder="z. B. Word, PowerPoint, Instagram"></div>
-      <div class="field"><label class="eyebrow" for="ap-hobby">Hobbys und Interessen</label><input id="ap-hobby" data-top="hobby" value="${esc(APP.hobby)}" placeholder="z. B. Fußball, Zeichnen"></div></div></div>
-    <div class="field" style="margin-top:10px"><label class="eyebrow" for="ap-cv">Lebenslauf als Datei anhängen (freiwillig)</label><input type="file" id="ap-cv" accept=".pdf,.doc,.docx"><span class="hint-s">${APP.files.cv ? "Angehängt: " + esc(APP.files.cv) : "PDF oder Word. Die Datei bleibt auf deinem Gerät."}</span></div>`;
-}
-function stepLetter() {
-  const s = SBY[APP.stelle];
-  return `<div class="note">Füge hier dein Anschreiben aus dem Unterricht ein: <b>vom Betreff bis zum Gruß mit deinem Namen</b>. Absender, Empfänger und Datum ergänzt das Formular automatisch.<br>Empfänger: Kickloop – Sneaker &amp; Second Hand, ${esc(HR.name)}, Weserstraße 58, 12045 Berlin · Stelle: ${esc(s.t)}, Kennziffer ${s.kz}</div>
-    <textarea class="bigtext" id="ap-letter" style="margin-top:10px" aria-label="Anschreiben" placeholder="Bewerbung um einen Praktikumsplatz …&#10;&#10;Sehr geehrter Herr Lang,&#10;…&#10;&#10;Mit freundlichen Grüßen&#10;Vorname Nachname">${esc(APP.anschreiben)}</textarea>
-    <div class="bar2"><span class="hint-s" id="wc"></span></div>
-    <div class="field"><label class="eyebrow" for="ap-as">Anschreiben als Datei anhängen (freiwillig)</label><input type="file" id="ap-as" accept=".pdf,.doc,.docx"><span class="hint-s">${APP.files.as ? "Angehängt: " + esc(APP.files.as) : "Die Datei bleibt auf deinem Gerät."}</span></div>`;
-}
-function stepReview() {
-  const p = APP.p, s = SBY[APP.stelle];
-  return `<div class="panel"><h3>Deine Angaben</h3>
-    <p style="margin:0">${esc([p.anrede !== "keine Anrede" ? p.anrede : "", p.vorname, p.nachname].filter(Boolean).join(" "))}<br>${esc(p.str)}, ${esc(p.plz)} ${esc(p.ort)}<br>${esc(p.mail)} · ${esc(p.tel)}</p>
-    <p style="margin:0"><b>Stelle:</b> ${esc(s.t)} (${s.kz}) · <b>Schulbildung:</b> ${APP.schule.filter(x => x.schule).length} Einträge · <b>Erfahrungen:</b> ${APP.erf.filter(x => x.betrieb).length} · <b>Sprachen:</b> ${esc(APP.spr.filter(x => x.sp).map(x => x.sp).join(", "))} · <b>Anschreiben:</b> ${words(APP.anschreiben)} Wörter${APP.files.cv || APP.files.as ? " · <b>Anhänge:</b> " + esc([APP.files.cv, APP.files.as].filter(Boolean).join(", ")) : ""}</p></div>
-    <label class="opt" style="margin-top:10px"><input type="checkbox" id="ap-ds" ${APP.ds ? "checked" : ""}> Ich bin einverstanden, dass Kickloop meine Daten für diese Bewerbung verwendet.</label>
-    <p class="hint-s" style="margin:6px 0 0">Das ist eine Übung: Deine Bewerbung wird nicht verschickt. Deine Angaben bleiben nur auf diesem Gerät gespeichert. Am Ende der Einheit löschst du sie ganz unten auf der Seite mit „Alles auf diesem Computer löschen“.</p>
-    <div class="bar2" style="margin-top:8px"><button class="btn ghost" id="appDocx">Bewerbung als Word-Datei speichern</button></div>`;
-}
-const words = t => (String(t || "").trim().match(/\S+/g) || []).length;
-function wireStep(st) {
-  const B = $("#stepBody");
-  B.querySelectorAll("[data-p]").forEach(i => i.addEventListener("input", () => { APP.p[i.dataset.p] = i.value.trim(); saveApp(); }));
-  B.querySelectorAll("[data-arr]").forEach(i => i.addEventListener("input", () => { APP[i.dataset.arr][+i.dataset.i][i.dataset.k] = i.value.trim(); saveApp(); }));
-  B.querySelectorAll("[data-top]").forEach(i => i.addEventListener("input", () => { APP[i.dataset.top] = i.value.trim(); saveApp(); }));
-  B.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.add; APP[k].push(k === "spr" ? { sp: "", niv: "" } : k === "schule" ? { von: "", bis: "", schule: "", abschluss: "" } : { von: "", bis: "", betrieb: "", taet: "" }); saveApp(); renderKarriere(); }));
-  B.querySelectorAll("[data-del]").forEach(b => b.addEventListener("click", () => { const k = b.dataset.del; if (APP[k].length > 1) APP[k].splice(+b.dataset.i, 1); saveApp(); renderKarriere(); }));
-  ["cv", "as"].forEach(k => { const f = B.querySelector("#ap-" + k); if (f) f.addEventListener("change", () => { APP.files[k] = f.files[0] ? f.files[0].name : ""; saveApp(); renderKarriere(); }); });
-  const L = B.querySelector("#ap-letter"); if (L) { const wc = () => { $("#wc").textContent = words(L.value) + " Wörter · gut sind etwa 150 bis 300"; }; wc(); L.addEventListener("input", () => { APP.anschreiben = L.value; saveApp(); wc(); }); }
-  const D = B.querySelector("#ap-ds"); if (D) D.addEventListener("change", () => { APP.ds = D.checked; saveApp(); });
-  const X = B.querySelector("#appDocx"); if (X) X.addEventListener("click", () => saveFile(`Bewerbung ${APP.p.vorname} ${APP.p.nachname}.docx`.replace(/\s+/g, " "), appDocx()));
-}
-function validStep(st, quiet) {
-  const err = (id, t) => { const e = $("#" + id); if (e && !quiet) e.textContent = t; };
-  $("#stepErr").textContent = ""; document.querySelectorAll("#stepBody .err").forEach(e => e.textContent = "");
-  let ok = true; const p = APP.p;
-  if (st === 2) {
-    [["anrede", "Wähle eine Anrede."], ["vorname", "Gib deinen Vornamen ein."], ["nachname", "Gib deinen Nachnamen ein."], ["str", "Gib Straße und Hausnummer ein."], ["ort", "Gib den Ort ein."], ["tel", "Gib eine Telefonnummer ein."]].forEach(([k, t]) => { if (!p[k]) { err("e-" + k, t); ok = false; } });
-    if (!/^\d{5}$/.test(p.plz)) { err("e-plz", "Die PLZ hat 5 Ziffern."); ok = false; }
-    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(p.mail)) { err("e-mail", "Prüfe die E-Mail-Adresse (z. B. name@beispiel.de)."); ok = false; }
-  }
-  if (st === 3) {
-    if (!APP.schule.some(x => x.schule)) { err("e-schule", "Trage mindestens eine Schule ein."); ok = false; }
-    if (!APP.spr.some(x => x.sp && x.niv)) { err("e-spr", "Trage mindestens eine Sprache mit Niveau ein."); ok = false; }
-  }
-  if (st === 4 && words(APP.anschreiben) < 40) { if (!quiet) $("#stepErr").textContent = "Füge dein Anschreiben ein (mindestens 40 Wörter)."; ok = false; }
-  if (st === 5 && !APP.ds) { if (!quiet) $("#stepErr").textContent = "Bitte bestätige die Einwilligung zum Datenschutz."; ok = false; }
-  if (!ok && !quiet && st !== 4 && st !== 5) $("#stepErr").textContent = "Bitte prüfe die rot markierten Felder.";
-  return ok;
-}
-
-/* ---------- Auswertung ---------- */
-function evaluate(letter) {
-  const t = String(letter || ""), lines = t.split(/\n/).map(x => x.trim()).filter(Boolean), low = t.toLowerCase(), s = SBY[APP.stelle], p = APP.p;
-  const head = lines.slice(0, 7).join(" ").toLowerCase(), tail = lines.slice(-3).join(" ").toLowerCase();
-  const st = STAERKEN.filter(w => low.includes(w));
-  const C = [];
-  const add = (grp, id, ok, label, tip) => C.push({ grp, id, ok: !!ok, label, tip });
-  add("A", "betreff", /bewerbung/.test(head) && /praktik/.test(head), "Betreff nennt Bewerbung und Praktikum", "Schreibe oben einen Betreff, z. B. „Bewerbung um einen Praktikumsplatz im Verkauf, Kennziffer " + s.kz + "“.");
-  add("A", "anrede", /sehr geehrte[r]?\s+(herr|frau|damen)/i.test(t), "Höfliche Anrede mit „Sehr geehrte …“", "Beginne mit „Sehr geehrter Herr Lang,“.");
-  add("A", "name", /herr\s+lang/i.test(t), "Ansprechperson mit Namen (Herr Lang)", "Die Anzeige nennt Robert Lang. Schreibe ihn direkt an.");
-  add("A", "locker", !/(^|\n)\s*(hallo|hey|hi|moin|liebe[rs]?)\b/i.test(t), "Keine lockere Anrede (Hallo, Hey …)", "Im Geschäftsbrief schreibt man nicht „Hallo“ oder „Hey“.");
-  add("A", "bezug", /(anzeige|stellenanzeige|webseite|website|internet|homepage|online|kickloop)/i.test(t), "Bezug zur Anzeige oder zu Kickloop", "Schreibe, wo du die Anzeige gefunden hast oder was dir an Kickloop gefällt.");
-  add("A", "stelle", s.kw.test(t), "Bezug zu den Aufgaben der Stelle", "Nenne eine Aufgabe aus der Anzeige und warum sie dich interessiert.");
-  add("A", "motiv", /(weil|da ich|interess|begeister|spaß|freude|gefällt|möchte)/i.test(t), "Motivation: Warum gerade dieses Praktikum?", "Begründe mit „weil …“, warum du das Praktikum machen möchtest.");
-  add("A", "staerken", st.length >= 2, "Mindestens zwei Stärken genannt" + (st.length ? " (gefunden: " + st.slice(0, 4).join(", ") + ")" : ""), "Nenne zwei Stärken, z. B. zuverlässig, freundlich, teamfähig.");
-  add("A", "beispiel", /(zum beispiel|z\.\s?b\.|im praktikum|in der schule|in meiner freizeit|im verein|bei meinem|in meinem|in der familie)/i.test(t), "Stärke mit einem Beispiel belegt", "Zeige eine Stärke mit einem Beispiel: „Im Verein trainiere ich …, deshalb …“.");
-  add("A", "zeitraum", /(\d{1,2}\.\s?\d{1,2}\.|januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember|wochen|zeitraum)/i.test(t), "Praktikumszeitraum genannt", "Schreibe, wann und wie lange das Praktikum ist.");
-  add("A", "schluss", /(vorstellungsgespräch|gespräch|kennenlernen|kennen zu lernen|kennenzulernen|einladung|persönlich vorstellen|von ihnen zu hören|rückmeldung)/i.test(t), "Schlusssatz mit Bitte um ein Gespräch", "Schließe z. B. mit „Über eine Einladung zu einem Vorstellungsgespräch freue ich mich.“");
-  add("A", "gruss", /mit freundlichen grüßen/i.test(t), "Gruß „Mit freundlichen Grüßen“", "Beende den Brief mit „Mit freundlichen Grüßen“ und deinem Namen.");
-  add("A", "unterschrift", p.nachname && tail.includes(p.nachname.toLowerCase()), "Dein Name steht unter dem Gruß", "Schreibe deinen Vor- und Nachnamen unter den Gruß.");
-  add("A", "sie", !/\b(du|dich|dir|dein|deine|euch|euer)\b/.test(t), "Durchgehend Sie-Form", "Schreibe Herrn Lang mit „Sie“ und „Ihnen“ an, nicht mit „du“.");
-  const w = words(t); add("A", "laenge", w >= 120 && w <= 380, `Passende Länge (${w} Wörter, gut: 120 bis 380)`, w < 120 ? "Dein Anschreiben ist kurz. Ergänze Motivation, Stärken mit Beispiel und Zeitraum." : "Kürze dein Anschreiben auf eine Seite.");
-  add("L", "kontakt", p.vorname && p.nachname && p.str && /^\d{5}$/.test(p.plz) && p.ort && p.mail && p.tel, "Kontaktdaten vollständig", "Name, Adresse, E-Mail und Telefon gehören in den Lebenslauf.");
-  add("L", "mail", !/(sexy|gangst|killer|baby|bitch|boss|crazy|hasi|mausi|süß|suess|cool|king|queen|420|1337|xx|69)/i.test(String(p.mail).split("@")[0]), "Seriöse E-Mail-Adresse", "Nutze eine E-Mail-Adresse mit deinem Namen, z. B. vorname.nachname@….");
-  add("L", "schule", APP.schule.some(x => x.schule && x.von), "Schulbildung mit Zeitraum", "Trage bei jeder Schule ein, von wann bis wann du dort warst.");
-  add("L", "erf", APP.erf.some(x => x.betrieb), "Praktische Erfahrungen genannt", "Auch Praktika, Nebenjobs, Ehrenamt oder Hilfe in der Familie zählen.");
-  add("L", "spr", APP.spr.some(x => x.sp && x.niv), "Sprachen mit Niveau" + (APP.spr.filter(x => x.sp && x.niv).length >= 2 ? " – mehrere Sprachen sind eine Stärke!" : ""), "Gib jede Sprache mit Niveau an.");
-  add("L", "edv", APP.edv, "Computerkenntnisse genannt", "Nenne Programme, die du kennst, z. B. Word.");
-  add("L", "hobby", APP.hobby, "Hobbys und Interessen genannt", "Hobbys zeigen, wer du bist. Nenne zwei oder drei.");
-  const score = C.filter(c => c.ok).length, max = C.length;
-  const must = ["anrede", "locker", "gruss"].every(id => C.find(c => c.id === id).ok);
-  const decision = must && score >= Math.ceil(max * 0.72) ? "einladung" : score >= Math.ceil(max * 0.45) && C.find(c => c.id === "locker").ok ? "rueckfrage" : "absage";
-  return { C, score, max, decision, staerken: st };
-}
-function submitApp() {
-  const ev = evaluate(APP.anschreiben);
-  APP.ev = ev; APP.decision = ev.decision; APP.sent = Date.now(); APP.replyAt = APP.sent + WAIT_MS; saveApp(); renderKarriere(); window.scrollTo({ top: 0 });
-}
-
-/* ---------- Bewerber-Postfach ---------- */
-const anredeLine = () => { const p = APP.p; return p.anrede === "Frau" ? `Sehr geehrte Frau ${p.nachname},` : p.anrede === "Herr" ? `Sehr geehrter Herr ${p.nachname},` : `Guten Tag ${p.vorname} ${p.nachname},`; };
-function mailHTML(m) { return `<article class="mailview"><div class="mh"><span>Von:</span><b>${esc(m.von)}</b><span>An:</span><span class="mono">${esc(APP.p.mail)}</span><span>Betreff:</span><b>${esc(m.betreff)}</b><span>Datum:</span><span>${esc(m.datum)}</span></div><div class="mb">${m.text.map(x => `<p>${esc(x)}</p>`).join("")}</div></article>`; }
-function mailsNow() {
-  const s = SBY[APP.stelle], ap = TBY[s.ap], sent = new Date(APP.sent), list = [];
-  list.push({ von: "Kickloop Bewerbermanagement <" + HR.mail + ">", betreff: "Eingangsbestätigung: " + s.t + " (" + s.kz + ")", datum: fmtDate(sent),
-    text: [anredeLine(), `vielen Dank für Ihre Bewerbung um einen Praktikumsplatz als „${s.t}“. Ihre Unterlagen sind bei uns angekommen.`, "Wir prüfen alle Bewerbungen sorgfältig. Sie erhalten in der Regel innerhalb von ein bis zwei Wochen eine Rückmeldung.", "Dies ist eine automatische Nachricht. Bitte antworten Sie nicht auf diese E-Mail.", "Mit freundlichen Grüßen", "Ihr Kickloop-Team"] });
-  if (Date.now() < APP.replyAt) return list;
-  const ev = APP.ev, later = new Date(APP.sent); later.setDate(later.getDate() + 6);
-  const st = ev.staerken.slice(0, 2), erf = APP.erf.find(x => x.betrieb);
-  const lob = [st.length ? `Besonders gefallen hat uns, dass Sie sich als ${st.join(" und ")} beschreiben. Das ist für die Arbeit bei uns wichtig.` : "", erf ? `Auch Ihre Erfahrung bei ${erf.betrieb} finden wir interessant.` : ""].filter(Boolean).join(" ");
-  if (APP.decision === "einladung") {
-    const d = interviewDate();
-    list.push({ von: HR.name + " <" + HR.mail + ">", betreff: "Einladung zum Vorstellungsgespräch – " + s.t, datum: fmtDate(later),
-      text: [anredeLine(), "vielen Dank für Ihre Bewerbung und Ihr Interesse an Kickloop.", lob, `Wir möchten Sie gern persönlich kennenlernen und laden Sie zu einem Vorstellungsgespräch ein:`, `Termin: ${WD[d.getDay()]}, ${fmtDate(d)}, um 14:00 Uhr`, `Ort: Kickloop, Weserstraße 58, 12045 Berlin (bitte am Ladeneingang melden)`, `Gesprächspartner: ${ap.n} (${ap.r}) und ${HR.name} (${HR.rolle})`, "Bitte bringen Sie Ihr letztes Zeugnis und Ihren Ausweis mit. Das Gespräch dauert etwa 30 Minuten.", "Bitte bestätigen Sie uns den Termin kurz per E-Mail. Falls Sie keine Zeit haben, schlagen Sie uns bitte einen anderen Termin vor.", "Mit freundlichen Grüßen", `${HR.name}`, `${HR.rolle} · Kickloop – Sneaker & Second Hand · Telefon ${HR.tel}`].filter(Boolean) });
-    if (APP.confOk) list.push({ von: HR.name + " <" + HR.mail + ">", betreff: "AW: Terminbestätigung", datum: fmtDate(later), text: [anredeLine(), "vielen Dank für Ihre Bestätigung. Wir freuen uns auf das Gespräch mit Ihnen.", "Bis bald bei Kickloop!", "Mit freundlichen Grüßen", HR.name] });
-  } else if (APP.decision === "rueckfrage") {
-    const miss = ev.C.filter(c => !c.ok && c.grp === "A").slice(0, 3).map(c => "– " + c.tip);
-    list.push({ von: HR.name + " <" + HR.mail + ">", betreff: "Ihre Bewerbung – " + s.t + ": Bitte um ein überarbeitetes Anschreiben", datum: fmtDate(later),
-      text: [anredeLine(), "vielen Dank für Ihre Bewerbung bei Kickloop.", lob, "Bevor wir Sie einladen, möchten wir noch etwas mehr über Sie erfahren. Bitte schicken Sie uns ein überarbeitetes Anschreiben. Achten Sie dabei bitte auf diese Punkte:", ...miss, "Wir freuen uns auf Ihre Antwort.", "Mit freundlichen Grüßen", HR.name, `${HR.rolle} · Kickloop – Sneaker & Second Hand`].filter(Boolean) });
-  } else {
-    list.push({ von: HR.name + " <" + HR.mail + ">", betreff: "Ihre Bewerbung – " + s.t, datum: fmtDate(later),
-      text: [anredeLine(), "vielen Dank für Ihr Interesse an einem Praktikum bei Kickloop.", "Leider können wir Ihnen keinen Praktikumsplatz anbieten. Ihre Bewerbung passt in dieser Form noch nicht zu unseren Anforderungen.", "Wir wünschen Ihnen viel Erfolg bei der weiteren Suche. Sie dürfen sich gern mit überarbeiteten Unterlagen erneut bewerben.", "Mit freundlichen Grüßen", HR.name, `${HR.rolle} · Kickloop – Sneaker & Second Hand`] });
-  }
-  return list;
-}
-let waitTimer = null;
-function renderBewerberPost(box) {
-  const s = SBY[APP.stelle], ev = APP.ev, ready = Date.now() >= APP.replyAt, mails = mailsNow();
-  let h = `<div class="bar2" style="justify-content:space-between;margin-bottom:12px"><div><span class="eyebrow">Mein Bewerbungs-Postfach · ${esc(APP.p.mail)}</span><h2 style="font-size:1.35rem">${esc(s.t)} (${s.kz})</h2></div>
-    <div class="bar2"><button class="btn ghost" id="appDocx2">Bewerbung als Word-Datei speichern</button><button class="btn ghost" id="appNew">Neue Bewerbung</button></div></div>
-    <div style="display:grid;gap:12px">${mails.slice().reverse().map(mailHTML).join("")}</div>`;
-  if (!ready) h += `<div class="waiting" style="margin-top:12px"><b>Robert Lang liest gerade die Bewerbungen …</b><span class="hint-s" id="waitLeft"></span><button class="btn ghost" id="skipWait">Eine Woche später →</button></div>`;
-  if (ready && APP.decision === "einladung" && !APP.confOk) h += `<div class="panel" style="margin-top:12px"><h3>Deine Antwort: Termin bestätigen</h3><p class="hint-s" style="margin:0">Schreibe eine kurze E-Mail an Herrn Lang: Anrede, Dank, Termin mit Datum und Uhrzeit bestätigen, Gruß mit Namen.</p>
-      <textarea class="bigtext" id="confText" style="min-height:170px" aria-label="Terminbestätigung">${esc(APP.conf)}</textarea><div class="bar2"><button class="btn" id="confSend">E-Mail senden</button><span class="err" id="confErr" role="alert"></span></div><div class="crit" id="confCrit"></div></div>`;
-  if (ready && APP.decision === "rueckfrage") h += `<div class="panel" style="margin-top:12px"><h3>Deine Antwort: überarbeitetes Anschreiben</h3><p class="hint-s" style="margin:0">Verbessere dein Anschreiben mit den Hinweisen aus der E-Mail und schicke es erneut.</p>
-      <textarea class="bigtext" id="revText" aria-label="Überarbeitetes Anschreiben">${esc(APP.revised || APP.anschreiben)}</textarea><div class="bar2"><button class="btn" id="revSend">Überarbeitetes Anschreiben senden</button></div></div>`;
-  if (ready) h += `<details class="panel" style="margin-top:12px" open><summary style="cursor:pointer;font-family:var(--display);font-weight:800">Rückmeldung für dich (nicht Teil der E-Mail): ${ev.score} von ${ev.max} Punkten</summary>
-      <div class="crit"><b>Anschreiben</b>${ev.C.filter(c => c.grp === "A").map(c => `<div><span class="${c.ok ? "y" : "n"}">${c.ok ? "✓" : "✗"}</span><span>${esc(c.label)}${c.ok ? "" : ` – <i>${esc(c.tip)}</i>`}</span></div>`).join("")}
-      <b style="margin-top:6px">Lebenslauf</b>${ev.C.filter(c => c.grp === "L").map(c => `<div><span class="${c.ok ? "y" : "n"}">${c.ok ? "✓" : "✗"}</span><span>${esc(c.label)}${c.ok ? "" : ` – <i>${esc(c.tip)}</i>`}</span></div>`).join("")}</div></details>`;
-  box.innerHTML = h;
-  box.querySelector("#appDocx2").addEventListener("click", () => saveFile(`Bewerbung ${APP.p.vorname} ${APP.p.nachname}.docx`.replace(/\s+/g, " "), appDocx()));
-  let newArmed = false;
-  box.querySelector("#appNew").addEventListener("click", e => { if (!newArmed) { newArmed = true; e.target.textContent = "Postfach leeren? Nochmal klicken."; return; }
-    Object.assign(APP, { sent: 0, replyAt: 0, ev: null, decision: "", conf: "", confOk: false, revised: "", stelle: "", step: 1, ds: false }); saveApp(); viewJob = ""; renderKarriere(); });
-  clearInterval(waitTimer);
-  if (!ready) { const upd = () => { const left = Math.max(0, Math.ceil((APP.replyAt - Date.now()) / 1000)); const el = $("#waitLeft"); if (el) el.textContent = `Antwort in etwa ${left} Sekunden`; if (!left) { clearInterval(waitTimer); if (!$("#v-ueber").hidden && !$("#sub-karriere").hidden) renderKarriere(); } }; upd(); waitTimer = setInterval(upd, 1000);
-    box.querySelector("#skipWait").addEventListener("click", () => { APP.replyAt = Date.now(); saveApp(); renderKarriere(); }); }
-  const cs = box.querySelector("#confSend");
-  if (cs) { const ta = box.querySelector("#confText"); ta.addEventListener("input", () => { APP.conf = ta.value; saveApp(); $("#confErr").textContent = ""; });
-    cs.addEventListener("click", () => { const t = ta.value, d = interviewDate(), ds = fmtDate(d);
-      if (words(t) < 10) { $("#confErr").textContent = "Schreibe zuerst deine Antwort (mindestens 10 Wörter)."; return; }
-      const cr = [[/sehr geehrter\s+herr\s+lang/i.test(t), "Anrede „Sehr geehrter Herr Lang,“"], [/(dank|danke)/i.test(t), "Dank für die Einladung"],
-        [(t.includes(ds) || t.includes(ds.slice(0, 6)) || new RegExp(WD[d.getDay()], "i").test(t)) && /14/.test(t), `Termin genau bestätigt (${WD[d.getDay()]}, ${ds}, 14:00 Uhr)`],
-        [/(bestätige|komme gern|komme gerne|nehme .*teil|werde .*kommen|bin .*da)/i.test(t), "Klar gesagt, dass du kommst"], [/mit freundlichen grüßen/i.test(t), "Gruß „Mit freundlichen Grüßen“"], [APP.p.nachname && t.toLowerCase().includes(APP.p.nachname.toLowerCase()), "Dein Name unter dem Gruß"]];
-      $("#confCrit").innerHTML = cr.map(([ok, l]) => `<div><span class="${ok ? "y" : "n"}">${ok ? "✓" : "✗"}</span><span>${esc(l)}</span></div>`).join("");
-      if (cr.every(x => x[0])) { APP.confOk = true; saveApp(); toast("E-Mail gesendet."); renderKarriere(); } else $("#confErr").textContent = "Fast fertig. Verbessere die rot markierten Punkte und sende noch einmal."; }); }
-  const rs = box.querySelector("#revSend");
-  if (rs) { const ta = box.querySelector("#revText"); ta.addEventListener("input", () => { APP.revised = ta.value; saveApp(); });
-    rs.addEventListener("click", () => { if (words(ta.value) < 40) { toast("Das Anschreiben ist noch zu kurz."); return; }
-      APP.anschreiben = ta.value; APP.round++; const ev2 = evaluate(ta.value); APP.ev = ev2; APP.decision = ev2.decision === "absage" ? "rueckfrage" : ev2.decision; APP.sent = Date.now(); APP.replyAt = APP.sent + WAIT_MS; APP.revised = ""; saveApp(); renderKarriere(); window.scrollTo({ top: 0 }); }); }
-}
-
-/* ---------- Word-Export der Bewerbung ---------- */
-function appDocx() {
-  const p = APP.p, s = SBY[APP.stelle] || STELLEN[0];
-  const L = String(APP.anschreiben || "").split(/\n/);
-  let b = wp([wr(`${p.vorname} ${p.nachname}`, { b: true })], { after: 0 }) + wp(p.str, { after: 0 }) + wp(`${p.plz} ${p.ort}`, { after: 0 }) + wp(`${p.tel} · ${p.mail}`, { after: 360 });
-  b += wp("Kickloop – Sneaker & Second Hand", { after: 0 }) + wp(`Herrn ${HR.name}`, { after: 0 }) + wp("Weserstraße 58", { after: 0 }) + wp("12045 Berlin", { after: 360 });
-  b += wp(`${p.ort || "Berlin"}, ${today()}`, { jc: "right", after: 240 });
-  L.forEach((x, i) => { b += wp(x.trim() ? (i === 0 ? [wr(x, { b: true })] : x) : "", { after: x.trim() ? 60 : 120 }); });
-  b += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
-  b += wp([wr("Lebenslauf", { b: true, sz: 36 })], { after: 200 });
-  const sec = t => wp([wr(t, { b: true, sz: 26 })], { before: 200, after: 80, bottom: true });
-  b += sec("Persönliche Daten");
-  b += wtbl([2600, 7038], [["Name", `${p.vorname} ${p.nachname}`], ["Adresse", `${p.str}, ${p.plz} ${p.ort}`], ["Telefon", p.tel], ["E-Mail", p.mail], ...(p.geb ? [["Geburtsdatum", p.geb]] : [])], { noBorder: true });
-  b += sec("Schulbildung");
-  b += wtbl([2600, 7038], APP.schule.filter(x => x.schule).map(x => [`${x.von} – ${x.bis || "heute"}`, `${x.schule}${x.abschluss ? " · " + x.abschluss : ""}`]), { noBorder: true });
-  const erf = APP.erf.filter(x => x.betrieb);
-  if (erf.length) { b += sec("Praktische Erfahrungen"); b += wtbl([2600, 7038], erf.map(x => [`${x.von} – ${x.bis}`, `${x.betrieb}${x.taet ? " · " + x.taet : ""}`]), { noBorder: true }); }
-  b += sec("Kenntnisse");
-  b += wtbl([2600, 7038], [["Sprachen", APP.spr.filter(x => x.sp).map(x => x.sp + (x.niv ? " (" + x.niv + ")" : "")).join(", ")], ...(APP.edv ? [["Computer", APP.edv]] : [])], { noBorder: true });
-  if (APP.hobby) { b += sec("Hobbys und Interessen"); b += wp(APP.hobby); }
-  b += wp(`${p.ort || "Berlin"}, ${today()}`, { before: 480, after: 600 }) + wp("______________________________", { after: 0 }) + wp(`${p.vorname} ${p.nachname}`, { after: 0 });
-  return docx(b, null);
+    <h3>Anforderungsprofil: Das solltest du mitbringen</h3>
+    <div class="profil">${PROFIL.map(([k, t, u]) => `<section><h4>${t}</h4><p class="hint-s">${u}</p><ul>${s.profil[k].map(x => `<li>${esc(x)}</li>`).join("")}</ul></section>`).join("")}</div>
+    <h3>Das bieten wir</h3><ul><li>Eine feste Ansprechperson im Team begleitet dich.</li><li>Einblick in die Ausbildung bei Kickloop</li><li>20 % Rabatt für Mitarbeitende</li><li>Arbeitszeit: ${esc(s.zeit)}</li></ul></article>`;
 }
 
 /* =====================================================================
@@ -3370,10 +3159,8 @@ function rsErinnerung(B) {
 })();
 function startExtra() {
   const nOrg = placed().size, ev = orgEval(), rekDone = REK.filter(r => (RK[r.nr] || {}).status === "geprüft").length;
-  const bew = APP.sent ? (APP.decision === "einladung" && APP.confOk ? "fertig" : "gesendet") : (APP.stelle ? "begonnen" : "offen");
   const rDone = RECH.filter(R => (RS2.inv[R.nr] || {}).status === "geprüft").length;
-  return { org: ORG.checked && ev.pts === ev.max ? statusPill(1, 1, "fertig") : statusPill(nOrg, 16), rek: statusPill(rekDone, REK.length), rech: statusPill(rDone, RECH.length),
-    bew: `<span class="st ${bew === "fertig" ? "done" : bew === "offen" ? "" : "part"}">${bew}</span>` };
+  return { org: ORG.checked && ev.pts === ev.max ? statusPill(1, 1, "fertig") : statusPill(nOrg, 16), rek: statusPill(rekDone, REK.length), rech: statusPill(rDone, RECH.length) };
 }
 
 /* ---------- Einkauf: Unterreiter und Prüfung der Kalkulation ---------- */

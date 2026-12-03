@@ -25,6 +25,9 @@
                                   Dort schaltet das Seitenskript selbst um: KLArbeitsbereich.aktiv(true|false, Titel) */
 (function () {
   "use strict";
+  /* Das Bewerbungsformular unter „Karriere“ gibt es seit 03.12.2026 nicht mehr.
+     Eine früher gespeicherte Übungs-Bewerbung (Name, Adresse, Lebenslauf, Anschreiben) wird vom Gerät entfernt. */
+  try { localStorage.removeItem("kickloop:bewerbung"); } catch (e) {}
   var AB = "kickloop-arbeitsbereich", WEB = "kickloop-webseite";
   var HOME = "/arbeitsbereich/";
   var ICON_AB = "/assets/icon-arbeitsbereich.svg", ICON_WEB = "/assets/icon-webseite.svg";
