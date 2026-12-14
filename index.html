@@ -504,6 +504,11 @@ body.lernwelt header.top{border-bottom:4px solid #C7F105}
 .step-tabs button{border:1px solid var(--sand);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-family:var(--display);font-weight:700;font-size:.9rem;color:var(--ink-2)}
 .step-tabs button[aria-current="step"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .step-tabs button.done{border-color:var(--ok);color:var(--ok)}
+.versprechen{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.versprechen section{background:var(--surface);border:1px solid var(--sand);border-top:5px solid var(--ink-2);border-radius:14px;padding:18px 20px}
+.versprechen .oeko-n{border-top-color:var(--amber)} .versprechen .oeko-l{border-top-color:var(--ok)} .versprechen .sozial{border-top-color:var(--lav-ink)}
+.versprechen h3{font-size:1.15rem;margin:4px 0 10px}
+.versprechen ul{margin:0;padding-left:20px} .versprechen li{margin:0 0 8px}
 .jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .job{background:var(--surface);border:1px solid var(--sand);border-radius:14px;padding:16px;display:grid;gap:6px;text-align:left;cursor:pointer}
 .job[aria-pressed="true"]{border-color:var(--amber);background:var(--amber-soft)}
@@ -724,6 +729,7 @@ a.btn{text-decoration:none;display:inline-block}
   .step-tabs,.subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .step-tabs::-webkit-scrollbar,.subnav::-webkit-scrollbar{display:none}
   .step-tabs button,.subnav button{flex:none;white-space:nowrap}
+  #ueberNav button{padding-inline:12px}
 }
 
 /* ===== Grüne Zeile, Name einmal, Unterricht ist grün (2026-11-20, Grundlage und Vorschläge 1 und 2 des UX-Konzepts) =====
@@ -1024,9 +1030,9 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
 <section class="view" id="v-ueber" hidden>
   <div class="viewhead">
     <div><span class="eyebrow">Kickloop von innen</span><h1>Über uns</h1>
-    <p class="lead">Hier lernst du die Menschen bei Kickloop kennen. Unter „Karriere“ findest du unsere Praktikumsstellen mit Anforderungsprofil.</p></div>
+    <p class="lead">Hier lernst du die Menschen bei Kickloop kennen. Unter „Karriere“ findest du unsere Praktikumsstellen mit Anforderungsprofil, unter „Nachhaltigkeit“ unser Versprechen.</p></div>
   </div>
-  <nav class="subnav" id="ueberNav" aria-label="Über uns"><button data-sub="team" aria-pressed="true">Unser Team</button><button data-sub="karriere" aria-pressed="false">Karriere</button></nav>
+  <nav class="subnav" id="ueberNav" aria-label="Über uns"><button data-sub="team" aria-pressed="true">Unser Team</button><button data-sub="karriere" aria-pressed="false">Karriere</button><button data-sub="nachhaltigkeit" aria-pressed="false">Nachhaltigkeit</button></nav>
   <div id="sub-team">
     <h2 class="sec" style="margin-top:0">Unser Team</h2>
     <p class="lead">16 Menschen arbeiten bei Kickloop. Lies, was sie über ihre Arbeit erzählen. Wer berichtet an wen? Das brauchst du für das Organigramm.</p>
@@ -1036,6 +1042,40 @@ details.hilfe summary,.ek details.tipp summary{color:var(--lern-ink)}
     <h2 class="sec" style="margin-top:0">Praktikum bei Kickloop</h2>
     <p class="lead">Wir suchen Praktikantinnen und Praktikanten für vier Bereiche. Wähle eine Stelle aus. Dann siehst du deine Aufgaben und das Anforderungsprofil: Das solltest du für die Stelle mitbringen.</p>
     <div id="karriere" style="margin-top:14px"></div>
+  </div>
+  <div id="sub-nachhaltigkeit" hidden>
+    <h2 class="sec" style="margin-top:0">Unser Nachhaltigkeitsversprechen</h2>
+    <p class="lead">Gute Schuhe. Zweites Leben. Nachhaltig handeln heißt für uns: an morgen denken – beim Geld, bei der Umwelt und bei den Menschen. Daran kannst du uns messen.</p>
+    <div class="versprechen">
+      <section class="oeko-n">
+        <span class="eyebrow">Ökonomisch</span>
+        <h3>Wir wirtschaften für morgen</h3>
+        <ul>
+          <li>Wir kalkulieren fair: Die Preise sollen für dich passen und unsere Arbeitsplätze sichern.</li>
+          <li>Wir bestellen mit Augenmaß, damit möglichst wenig Ware liegen bleibt.</li>
+          <li>Beim Einkauf zählt nicht nur der Preis. Wir achten auch auf Qualität, Service, Zuverlässigkeit und Nachhaltigkeit.</li>
+        </ul>
+      </section>
+      <section class="oeko-l">
+        <span class="eyebrow">Ökologisch</span>
+        <h3>Wir verlängern das Sneaker-Leben</h3>
+        <ul>
+          <li>Reparieren statt wegwerfen: Unsere Werkstatt reinigt und repariert deine Sneaker.</li>
+          <li>Gebrauchte Sneaker in gutem Zustand kaufen wir an und verkaufen sie weiter.</li>
+          <li>Für den Versand nutzen wir Kartons aus Recyclingpappe und verzichten auf unnötiges Plastik.</li>
+        </ul>
+      </section>
+      <section class="sozial">
+        <span class="eyebrow">Sozial</span>
+        <h3>Wir achten auf Menschen</h3>
+        <ul>
+          <li>Wir bilden aus und bieten Schulpraktika mit fester Ansprechperson an.</li>
+          <li>Wir sind ehrlich: Bei Second Hand beschreiben wir den Zustand genau.</li>
+          <li>Faire und gleiche Löhne: Für gleiche Arbeit zahlen wir den gleichen Lohn, unabhängig vom Geschlecht. Das prüfen wir jedes Jahr.</li>
+          <li>Die Vereinbarkeit von Familie und Beruf ist uns wichtig. Darum bieten wir unseren Mitarbeiter:innen im Büro bis zu 3 Tage Homeoffice pro Woche an.</li>
+        </ul>
+      </section>
+    </div>
   </div>
 </section>
 
@@ -1534,7 +1574,7 @@ function applySolo(){
   return !!k;
 }
 /* Alte Reiter leiten weiter (Links, Lesezeichen, gespeicherter Reiter) */
-const ALIAS = { team:["ueber","team"], karriere:["ueber","karriere"], anfragen:["post","anf"], angebote:["post","ang"], reklamationen:["post","rek"], widerruf:["post","rek"], garantie:["post","rek"], bewertungen:["post","rek"], kundenbewertungen:["post","rek"], rallye:["start"], konditionen:["katalog","kondHead"], werkstatt:["katalog","dlHead"], regeln:["katalog","regelnHead"], uebungsraum:["arbeitsbereich"], korb:["warenkorb"], kasse:["warenkorb"] };
+const ALIAS = { team:["ueber","team"], karriere:["ueber","karriere"], nachhaltigkeit:["ueber","nachhaltigkeit"], anfragen:["post","anf"], angebote:["post","ang"], reklamationen:["post","rek"], widerruf:["post","rek"], garantie:["post","rek"], bewertungen:["post","rek"], kundenbewertungen:["post","rek"], rallye:["start"], konditionen:["katalog","kondHead"], werkstatt:["katalog","dlHead"], regeln:["katalog","regelnHead"], uebungsraum:["arbeitsbereich"], korb:["warenkorb"], kasse:["warenkorb"] };
 function show(v){
   if (applySolo()) return;
   let sub = null;
@@ -2761,10 +2801,10 @@ function adHTML(s) {
 }
 
 /* =====================================================================
-   ÜBER UNS: Unterreiter „Unser Team“ und „Karriere“
+   ÜBER UNS: Unterreiter „Unser Team“, „Karriere“ und „Nachhaltigkeit“
    ===================================================================== */
 var UEBER = store.get("ueberSub", "team");
-function ueberSubs() { return ["team", "karriere"]; }
+function ueberSubs() { return ["team", "karriere", "nachhaltigkeit"]; }
 function renderUeber(sub) {
   const subs = ueberSubs();
   if (sub && subs.includes(sub)) UEBER = sub;
@@ -2775,7 +2815,8 @@ function renderUeber(sub) {
   nav.querySelectorAll("[data-sub]").forEach(b => { b.hidden = !subs.includes(b.dataset.sub); b.setAttribute("aria-pressed", b.dataset.sub === UEBER); });
   $("#sub-team").hidden = UEBER !== "team";
   $("#sub-karriere").hidden = UEBER !== "karriere";
-  if (UEBER === "team") renderTeam(); else renderKarriere();
+  $("#sub-nachhaltigkeit").hidden = UEBER !== "nachhaltigkeit";
+  if (UEBER === "team") renderTeam(); else if (UEBER === "karriere") renderKarriere();
 }
 document.querySelectorAll("#ueberNav [data-sub]").forEach(b => b.addEventListener("click", () => renderUeber(b.dataset.sub)));
 
@@ -3157,7 +3198,7 @@ function rsErinnerung(B) {
   if (box) box.innerHTML = SERVICE_REGELN.map(([t, x]) => `<div class="kbox"><h3>${esc(t)}</h3><p style="margin:0">${esc(x)}</p></div>`).join("");
   renderInbox();
   const v = location.hash.slice(1) || store.get("tab", "start");
-  if (["ueber", "team", "karriere", "einkauf", "rechnung", "start", "post"].includes(v)) show(v);
+  if (["ueber", "team", "karriere", "nachhaltigkeit", "einkauf", "rechnung", "start", "post"].includes(v)) show(v);
 })();
 function startExtra() {
   const nOrg = placed().size, ev = orgEval(), rekDone = REK.filter(r => (RK[r.nr] || {}).status === "geprüft").length;
